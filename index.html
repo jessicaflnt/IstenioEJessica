@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JÉSSICA & ISTENIO — 1ª Temporada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- =========================================================
+     INTRO SCREEN
+========================================================= -->
+<div id="intro-screen">
+  <div class="intro-step active" data-step="0">
+    <div class="intro-names">JÉSSICA <span>&</span> ISTENIO</div>
+  </div>
+  <div class="intro-step" data-step="1">
+    <div class="intro-season">1ª TEMPORADA</div>
+  </div>
+  <div class="intro-step" data-step="2">
+    <div class="intro-story">
+      <p>Há 365 dias, começava a nossa história.</p>
+      <p>Uma história que ninguém sabia exatamente onde ia chegar.</p>
+      <p>Mas que chegou até aqui.</p>
+    </div>
+  </div>
+  <div class="intro-step" data-step="3">
+    <div class="intro-genres">ROMANCE • COMÉDIA • VIDA REAL • 1 TEMPORADA</div>
+    <br>
+    <button class="btn-play" id="btn-comecar">▶ COMEÇAR</button>
+  </div>
+</div>
+
+<!-- =========================================================
+     TRAILER SCREEN
+========================================================= -->
+<div id="trailer-screen">
+  <button class="skip-trailer" id="skip-trailer">PULAR ▶</button>
+  <div id="trailer-slides"></div>
+  <div class="trailer-final" id="trailer-final">
+    <div class="intro-names" style="font-size:clamp(2rem,8vw,4rem);">JÉSSICA <span style="color:#d81f3f;">&</span> ISTENIO</div>
+    <div class="intro-season">1ª TEMPORADA</div>
+    <div style="color:#888;letter-spacing:0.2em;margin-top:14px;font-size:0.85rem;">2025 — 2026</div>
+    <button class="btn-play" id="btn-assistir">▶ ASSISTIR</button>
+  </div>
+</div>
+
+<!-- =========================================================
+     MAIN SITE
+========================================================= -->
+<div id="main-site">
+
+  <nav id="navbar">
+    <div class="nav-logo">JÉSSICA & ISTENIO</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Início</a></li>
+      <li><a href="#episodios">Episódios</a></li>
+      <li><a href="#ep2-anchor">Memórias</a></li>
+      <li><a href="#ep3-anchor">Trilha sonora</a></li>
+      <li><a href="#ep4-anchor">Filmes</a></li>
+      <li><a href="#ep5-anchor">Futuro</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="audio-toggle" title="Música ambiente">♫</button>
+      <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div id="menu-overlay"></div>
+  <div id="mobile-menu">
+    <a href="#hero">Início</a>
+    <a href="#episodios">Episódios</a>
+    <a href="#ep2-anchor">Memórias</a>
+    <a href="#ep3-anchor">Trilha sonora</a>
+    <a href="#ep4-anchor">Filmes</a>
+    <a href="#ep5-anchor">Futuro</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-media" id="hero-media"></div>
+    <div class="hero-content">
+      <div class="hero-title eggable" data-egg="titulo">JÉSSICA <span>&</span> ISTENIO</div>
+      <div class="hero-sub">1ª Temporada</div>
+      <div class="hero-meta">
+        <span class="badge" id="hero-ano">2025</span>
+        <span class="dot">•</span>
+        <span id="hero-temporadas">1 temporada</span>
+        <span class="dot">•</span>
+        <span id="hero-generos">Romance • Comédia • Vida real</span>
+      </div>
+      <p class="hero-text" id="hero-frase"></p>
+      <div class="hero-actions">
+        <button class="btn-play" onclick="document.getElementById('episodios').scrollIntoView({behavior:'smooth'})">▶ ASSISTIR</button>
+        <button class="btn-secondary">＋ MINHA LISTA</button>
+      </div>
+    </div>
+    <div class="scroll-hint">ROLE PARA DESCOBRIR ↓</div>
+  </section>
+
+  <!-- EPISÓDIOS -->
+  <section class="section" id="episodios">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Temporada 1</div>
+        <h2 class="section-title">EPISÓDIOS</h2>
+      </div>
+    </div>
+    <div class="episodes-list" id="episodes-list"></div>
+  </section>
+
+  <span id="ep2-anchor"></span>
+  <span id="ep3-anchor"></span>
+  <span id="ep4-anchor"></span>
+
+  <!-- CURIOSIDADES -->
+  <section class="section" id="curiosidades">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Bastidores</div>
+        <h2 class="section-title">CURIOSIDADES DA <span class="accent">TEMPORADA</span></h2>
+      </div>
+    </div>
+    <div class="stats-grid" id="stats-grid"></div>
+  </section>
+
+  <span id="ep5-anchor"></span>
+  <!-- FUTURO / PRÓXIMOS LANÇAMENTOS -->
+  <section class="section" id="futuro">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Próximos lançamentos</div>
+        <h2 class="section-title">CENAS QUE AINDA QUERO <span class="accent">VIVER</span></h2>
+      </div>
+    </div>
+    <div class="future-cats" id="future-cats"></div>
+  </section>
+
+  <!-- CENAS PÓS CRÉDITOS -->
+  <section class="section" id="post-credits">
+    <div class="section-kicker">Cenas pós-créditos</div>
+    <h2 class="section-title" style="margin-bottom:26px;">O QUE FICOU DE <span class="accent">FORA</span></h2>
+    <div class="pc-text">
+      <p>Porque é impossível colocar um ano inteiro em uma página.</p>
+      <p>Ainda existem fotos que não entraram aqui.</p>
+      <p>Piadas que só nós entendemos.</p>
+      <p>Conversas que duraram horas.</p>
+      <p>Momentos que ninguém viu.</p>
+      <p>E histórias que ainda nem aconteceram.</p>
+    </div>
+    <button class="gallery-cta" style="margin-top:30px;" id="btn-ver-mais">VER MAIS</button>
+  </section>
+
+  <!-- FINAL DA TEMPORADA -->
+  <section id="finale">
+    <div class="finale-tag">FINAL DA 1ª TEMPORADA</div>
+    <div class="finale-continua">Continua…</div>
+    <div class="finale-text">
+      <p>Se alguém tivesse me contado, há 365 dias, tudo o que viveríamos até aqui, talvez eu não acreditasse.</p>
+      <p>Mas hoje eu sei.</p>
+      <p>A melhor parte dessa história não foi chegar até aqui.</p>
+      <p>Foi ter chegado até aqui com você.</p>
+    </div>
+    <div class="finale-names">
+      JÉSSICA & ISTENIO
+      <small>TEMPORADA 1 — 2025/2026</small>
+    </div>
+    <button class="btn-play" id="btn-proxima-temporada" style="margin-top:40px;">▶ ASSISTIR À PRÓXIMA TEMPORADA</button>
+  </section>
+
+  <footer>
+    feito com ❤️ por jéssica, para istenio — 2026
+  </footer>
+</div>
+
+<!-- =========================================================
+     MODAL — EPISÓDIO GENÉRICO (usado para EP1)
+========================================================= -->
+<div class="modal-overlay" id="modal-episode">
+  <div class="modal-box">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-hero" id="ep-modal-hero"></div>
+    <div class="modal-content">
+      <div class="modal-eyebrow" id="ep-modal-eyebrow"></div>
+      <h3 class="modal-title" id="ep-modal-title"></h3>
+      <div class="editable-text" id="ep-modal-text"></div>
+      <div class="modal-gallery-grid" id="ep-modal-gallery"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL — EP2 (memórias, com botão para galeria fullscreen)
+========================================================= -->
+<div class="modal-overlay" id="modal-ep2">
+  <div class="modal-box">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-hero" id="ep2-modal-hero"></div>
+    <div class="modal-content">
+      <div class="modal-eyebrow">EP. 02</div>
+      <h3 class="modal-title">NOSSOS MELHORES MOMENTOS</h3>
+      <div class="editable-text">Alguns momentos foram grandes. Outros foram completamente bobos. Mas, de algum jeito, todos viraram parte da nossa história.</div>
+      <button class="gallery-cta" id="btn-ver-memorias">▶ VER MEMÓRIAS</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULLSCREEN GALLERY (memórias / cenas extras) -->
+<div id="fullscreen-gallery">
+  <button class="fg-close" data-fg-close>✕</button>
+  <div class="fg-stage">
+    <button class="fg-nav fg-prev" id="fg-prev">‹</button>
+    <div>
+      <div class="fg-media" id="fg-media"></div>
+      <div class="fg-caption" id="fg-caption"></div>
+    </div>
+    <button class="fg-nav fg-next" id="fg-next">›</button>
+  </div>
+  <div class="fg-counter" id="fg-counter"></div>
+</div>
+
+<!-- =========================================================
+     MODAL — EP3 (trilha sonora)
+========================================================= -->
+<div class="modal-overlay" id="modal-ep3">
+  <div class="modal-box">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-hero" id="ep3-modal-hero"></div>
+    <div class="modal-content">
+      <div class="modal-eyebrow">EP. 03</div>
+      <h3 class="modal-title">A NOSSA TRILHA SONORA 🎵</h3>
+      <div class="editable-text">Porque algumas músicas deixam de ser apenas músicas depois que passam a fazer parte da nossa história.</div>
+      <div class="playlist" id="playlist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL — EP4 (filmes)
+========================================================= -->
+<div class="modal-overlay" id="modal-ep4">
+  <div class="modal-box">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-hero" id="ep4-modal-hero"></div>
+    <div class="modal-content">
+      <div class="modal-eyebrow">EP. 04</div>
+      <h3 class="modal-title">OS FILMES DA NOSSA VIDA 🎬</h3>
+      <div class="editable-text">Porque todo casal tem aqueles filmes que viram memória. Mesmo quando um dos dois dormiu no meio.</div>
+      <div class="movies-grid" id="movies-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL — FILME INDIVIDUAL -->
+<div class="modal-overlay" id="modal-movie">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-content" style="padding-top:70px;text-align:center;">
+      <div style="width:60%;margin:0 auto 20px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;" id="movie-modal-poster"></div>
+      <h3 class="modal-title" id="movie-modal-title"></h3>
+      <div style="color:var(--gold);margin-bottom:14px;" id="movie-modal-rating"></div>
+      <div class="editable-text" id="movie-modal-comment"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL — EP5 (info curta, opcional ao clicar em card futuro)
+========================================================= -->
+<div class="modal-overlay" id="modal-ep5">
+  <div class="modal-box" style="max-width:420px;">
+    <button class="modal-close" data-close>✕</button>
+    <div class="modal-content" style="padding-top:70px;text-align:center;">
+      <div class="modal-eyebrow" id="ep5-modal-eyebrow">EM BREVE</div>
+      <h3 class="modal-title" id="ep5-modal-title"></h3>
+      <div class="editable-text" id="ep5-modal-text"></div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL — PRÓXIMA TEMPORADA
+========================================================= -->
+<div class="modal-overlay" id="modal-next-season">
+  <div class="modal-box" style="max-width:480px;">
+    <button class="modal-close" data-close>✕</button>
+    <div class="ns-content">
+      <div class="section-kicker">Em produção</div>
+      <div class="ns-title">PRÓXIMA TEMPORADA</div>
+      <p class="ns-line">Em produção…</p>
+      <p class="ns-line">Já temos alguns episódios planejados.</p>
+      <p class="ns-date">Data de lançamento: EM BREVE ❤️</p>
+    </div>
+  </div>
+</div>
+
+<div id="egg-toast"></div>
+
+<audio id="bg-audio" loop></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>

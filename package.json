@@ -1,0 +1,9 @@
+{
+  "name": "jessica-e-istenio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site presente de 1 ano de namoro — Jéssica & Istenio",
+  "dependencies": {
+    "@vercel/kv": "^1.0.1"
+  }
+}
